@@ -1,6 +1,6 @@
-StackName="WebsiteDev2Ec2TemplateStack"
+StackName="WebsiteDev3Ec2TemplateStack"
 TemplateFileName="ec2-launch-template.yaml"
-LaunchTemplateName="WebsiteDev2"
-VersionDescription="second version"
-AmiId="ami-0360c520857e3138f" # Ubuntu Server 24.04 LTS (HVM), SSD Volume Type
-InstanceType="t2.micro"
+LaunchTemplateName="WebsiteDev3"
+VersionDescription="first version"
+AmiId="ami-02fffd5f990bcc920" # Ubuntu Server 26.04 LTS (HVM), SSD Volume Type
+InstanceType="t3.medium"
