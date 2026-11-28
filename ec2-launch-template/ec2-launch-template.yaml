@@ -31,7 +31,7 @@ Resources:
           - DeviceName: /dev/sda1
             Ebs:
               DeleteOnTermination: true
-              VolumeSize: 17
+              VolumeSize: 10
               VolumeType: gp3
         DisableApiTermination: true
         IamInstanceProfile:
@@ -42,6 +42,11 @@ Resources:
         MetadataOptions :
           HttpTokens: required
           HttpEndpoint: enabled
+        TagSpecifications:
+          - ResourceType: volume
+            Tags:
+              - Key: Name
+                Value: !Sub "${Name}-root-volume"
 
 Outputs:
   CfLaunchTemplateId:

@@ -1,6 +1,9 @@
 #!/bin/bash -ex
 # Setup development environment. Assume running as ubuntu user.
 
+DataEbsDeviceName="/dev/nvme1n1"
+DataDir="/mnt/box"
+
 # Install AWS CLI v2.
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 unzip awscliv2.zip
@@ -35,15 +38,23 @@ read
 
 echo "Press ENTER to continue..."
 read
-# Setup directories for website.
-sudo mkdir -p /mnt/box
-sudo chown ubuntu:ubuntu /mnt/box
-sudo chmod a+rwx /mnt/box
-sudo ln -s /mnt/box /var/www/html/box
-ln -s /mnt/box /home/ubuntu/box
+# Wait for the data EBS volume to attach.
+while [ ! -e ${DataEbsDeviceName} ]; do sleep 1; done
+# Format only if no filesystem exists
+if ! sudo blkid ${DataEbsDeviceName}; then
+	sudo mkfs -t ext4 ${DataEbsDeviceName}
+fi
+sudo mkdir -p ${DataDir}
+sudo mount ${DataEbsDeviceName} ${DataDir}
+sudo chown ubuntu:ubuntu ${DataDir}
+# Persist across reboots
+UUID=$(sudo blkid -s UUID -o value ${DataEbsDeviceName})
+echo "UUID=$UUID  ${DataDir}  ext4  defaults,nofail  0  2" | sudo tee -a /etc/fstab > /dev/null
+sudo ln -s ${DataDir} /var/www/html/box
+sudo ln -s ${DataDir} ${HOME}/box
 
 # Change to the website directory.
-cd /mnt/box
+cd ${DataDir}
 
 # Create a test for PHP with Apache.
 cat > phpinfo.php << END

@@ -13,6 +13,9 @@ Ec2LaunchTemplateVersion=$(aws cloudformation list-exports --output json | jq --
 # Parse exported CloudFormation variable "*-Ec2LaunchTemplateId"
 Ec2LaunchTemplateId=$(aws cloudformation list-exports --output json | jq --raw-output --arg VariableName "${Ec2LaunchTemplateStackName}-Ec2LaunchTemplateId" '.Exports[] | select(.Name==$VariableName) | .Value')
 
+# Parse exported CloudFormation variable "*-EbsVolumeId"
+EbsVolumeId=$(aws cloudformation list-exports --output json | jq --raw-output --arg VariableName "${EbsStackName}-EbsVolumeId" '.Exports[] | select(.Name==$VariableName) | .Value')
+
 aws cloudformation deploy \
   --stack-name "${StackName}" \
   --template-file "${TemplateFileName}" \
@@ -20,4 +23,5 @@ aws cloudformation deploy \
     "Ec2Name=${Ec2Name}" \
     "Ec2LaunchTemplateId=${Ec2LaunchTemplateId}" \
     "Ec2LaunchTemplateVersion=${Ec2LaunchTemplateVersion}" \
-    "Ec2UserDataScript=$(base64 --wrap=0 userdata.sh)"
+    "Ec2UserDataScript=$(base64 --wrap=0 userdata.sh)" \
+    "EbsVolumeId=${EbsVolumeId}"

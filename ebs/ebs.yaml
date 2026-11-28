@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Create EBS volume for website's source code storage
+
+Parameters:
+  VolumeName:
+    Type: String
+    Description: Name tag for the EBS volume
+
+  AvailabilityZone:
+    Type: String
+    Description: Availability Zone for the EBS volume (must match the EC2)
+
+  VolumeSize:
+    Type: Number
+    Description: Size of the EBS volume in GiB
+    Default: 5
+
+Resources:
+  CfEbsVolume:
+    # https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html
+    Type: AWS::EC2::Volume
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AvailabilityZone: !Ref AvailabilityZone
+      Encrypted: true
+      Size: !Ref VolumeSize
+      VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: !Ref VolumeName
+
+Outputs:
+  CfEbsVolumeId:
+    Description: ID of the EBS volume
+    Value: !Ref CfEbsVolume
+    Export:
+      Name: !Sub "${AWS::StackName}-EbsVolumeId"

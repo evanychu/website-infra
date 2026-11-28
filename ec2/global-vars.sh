@@ -1,4 +1,5 @@
-StackName="WebsiteDev2Ec2"
+StackName="WebsiteDev3Ec2"
 TemplateFileName="ec2.yaml"
-Ec2Name="WebsiteDev2"
-Ec2LaunchTemplateStackName="WebsiteDev2Ec2TemplateStack"
+Ec2Name="WebsiteDev3"
+Ec2LaunchTemplateStackName="WebsiteDev3Ec2TemplateStack"
+EbsStackName="WebsiteDev3EbsStack"
