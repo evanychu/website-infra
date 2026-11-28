@@ -12,7 +12,7 @@ sudo apt update --yes
 sudo apt upgrade --yes
 
 echo "Try install packages" >> $Log
-sudo apt install --yes apache2 php libapache2-mod-php zip git curl
+sudo apt install --yes apache2 php libapache2-mod-php zip git curl jq
 
 echo "Try download from GitHub" >> $Log
 # Run as ubuntu user.
